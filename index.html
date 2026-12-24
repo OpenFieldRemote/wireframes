@@ -369,7 +369,7 @@ sequenceDiagram
     <div class="cols">
       <div class="box"><h4>核心做法</h4><ul><li>首屏就是设备：在线状态、缩略图、“进入桌面”大按钮</li><li>设备详情下面一排快捷工具：文件传输、观看模式、终端、更多</li><li>远程协助只需设备码 + 验证码，结束后验证码刷新</li><li>设置三组：常规 / 安全 / 快捷键；画质、帧率等放进会话中</li><li>手机端三个底部标签：我的设备 / 远程协助 / 我的</li></ul></div>
       <div class="box"><h4>开野远程不做的</h4><ul><li>手机号登录、短信验证、微信登录</li><li>密码和二次验证（统一用邮箱验证码登录）</li><li>会员、卡券、充值、消费记录、在线客服</li><li>自动解锁（不保存对方开机密码）、麦克风</li><li>超级屏、HDR、游戏提醒等首期之外的功能</li></ul></div>
-      <div class="box"><h4>开野远程必须有的</h4><ul><li>默认官方服务 kyyc.openfieldremote.com 开箱即用；也能填自己架设的服务器，并核对服务器指纹</li><li>连接前看到本次会给对方什么权限</li><li>会话里显示当前是直连还是加密中转</li><li>被控端的确认弹窗、活动中心和全部断开</li><li>Web 管理后台：成员、设备、会话、网络</li></ul></div>
+      <div class="box"><h4>开野远程必须有的</h4><ul><li>默认官方服务 go.openfieldremote.com 开箱即用；也能填自己架设的服务器，并核对服务器指纹</li><li>连接前看到本次会给对方什么权限</li><li>会话里显示当前是直连还是加密中转</li><li>被控端的确认弹窗、活动中心和全部断开</li><li>Web 管理后台：成员、设备、会话、网络</li></ul></div>
     </div>
   </div>
 </section>
@@ -441,7 +441,7 @@ sequenceDiagram
         <div class="mac-top"><span class="lights"><i></i></span><span class="mac-title">服务器设置</span></div>
         <div class="mac-body"><div class="stack pad-l gap-l">
           <div class="list">
-            <div class="row"><span class="radio"></span><div class="grow"><div>官方服务（推荐）</div><div class="t3">kyyc.openfieldremote.com · 注册即可用</div></div><i class="co">1</i></div>
+            <div class="row"><span class="radio"></span><div class="grow"><div>官方服务（推荐）</div><div class="t3">go.openfieldremote.com · 注册即可用</div></div><i class="co">1</i></div>
             <div class="row" style="align-items:flex-start"><span class="radio on" style="margin-top:3px"></span><div class="grow stack gap-s">
               <div>自己架设的服务器</div>
               <div class="hstack"><div class="input val grow">https://remote.example.org</div><i class="co">2</i></div>
@@ -456,7 +456,7 @@ sequenceDiagram
         </div></div>
       </div></div>
       <ol class="notes">
-        <li>默认选中官方服务（kyyc.openfieldremote.com，地址固定不可改）。选回官方服务点保存即可，不需要核对。</li>
+        <li>默认选中官方服务（go.openfieldremote.com，地址固定不可改）。选回官方服务点保存即可，不需要核对。</li>
         <li>选“自己架设的服务器”后输入框才可编辑；自动补全 https://，找不到服务器时输入框变红。</li>
         <li>拖入或选择管理员发的 <span class="mono">.ofcard</span> 身份卡，地址和指纹一起填好，跳过 M04。</li>
         <li><b>保存</b>：第一次用的自建服务器 → M04 核对指纹；官方服务或核对过的服务器 → 回 M01。每个服务器的账号互相独立。</li>
@@ -1325,7 +1325,7 @@ sequenceDiagram
         <div class="mac-top"><span class="lights"><i></i></span><span class="mac-title">服务器</span></div>
         <div class="mac-body"><div class="stack pad-l gap-l">
           <div class="list">
-            <div class="row"><span class="radio"></span><div class="grow"><div>官方服务</div><div class="t3">kyyc.openfieldremote.com</div></div></div>
+            <div class="row"><span class="radio"></span><div class="grow"><div>官方服务</div><div class="t3">go.openfieldremote.com</div></div></div>
             <div class="row"><span class="radio on"></span><div class="grow"><div>开野远程 · 家里</div><div class="t3 mono">remote.example.org · 3F9A·…·D41C</div></div><span class="badge ok">当前</span><i class="co">1</i></div>
             <div class="row"><span class="radio"></span><div class="grow"><div>工作室</div><div class="t3 mono">rd.studio.example.com · 71C0·…·9E02</div></div><span class="ic">⋯</span><i class="co">2</i></div>
           </div>
@@ -1568,7 +1568,7 @@ sequenceDiagram
             <div class="navbar"><span class="ic">‹</span><span class="ttl">服务器设置</span><span class="ic" style="border:0"></span></div>
             <div class="scroll">
               <div class="list">
-                <div class="row"><span class="radio"></span><div class="grow"><div>官方服务（推荐）</div><div class="t3">kyyc.openfieldremote.com · 注册即可用</div></div><i class="co">1</i></div>
+                <div class="row"><span class="radio"></span><div class="grow"><div>官方服务（推荐）</div><div class="t3">go.openfieldremote.com · 注册即可用</div></div><i class="co">1</i></div>
                 <div class="row" style="align-items:flex-start"><span class="radio on" style="margin-top:3px"></span><div class="grow stack gap-s">
                   <div>自己架设的服务器</div>
                   <div class="hstack"><div class="input val grow">https://remote.example.org</div><i class="co">2</i></div>
