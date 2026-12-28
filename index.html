@@ -1274,13 +1274,11 @@ sequenceDiagram
             <div class="row"><span class="ic">▯</span><div class="grow"><div>Pixel 8</div><div class="t3">安卓 App · 昨天 21:10</div></div><span class="btn">退出</span><i class="co">2</i></div>
             <div class="row"><span class="ic">◎</span><div class="grow"><div>Safari · 公司电脑</div><div class="t3">浏览器 · 5 天前</div></div><span class="btn">退出</span></div>
           </div>
-          <div class="hstack"><span class="btn danger">注销账号…</span><i class="co">3</i></div>
         </div></div>
       </div></div>
       <ol class="notes">
         <li>更换邮箱 → M36。登录只靠邮箱验证码，没有密码，也没有二次验证。</li>
         <li>退出某个登录设备只结束它的账号登录，不删除设备、不影响被控授权。</li>
-        <li>注销前先发验证码到当前邮箱确认，并列出会被删除的内容（设备列表、连接记录）。自建服务器上这一项由管理员处理。</li>
       </ol>
     </article>
 
@@ -2360,7 +2358,6 @@ sequenceDiagram
                 <div class="row"><div class="grow"><div>Chrome · Windows</div><div class="t3">3 天前</div></div><span class="link t3">退出</span></div>
               </div>
               <div class="hstack"><span class="btn danger block grow">退出登录</span><i class="co">3</i></div>
-              <div class="hstack center"><span class="link t3">注销账号</span></div>
             </div>
           </div>
           <div class="ph-home"></div>
@@ -2368,7 +2365,7 @@ sequenceDiagram
         <ol class="notes">
           <li>点邮箱进入更换邮箱：先收当前邮箱的码，再收新邮箱的码。没有密码和二次验证。</li>
           <li>退出别的设备只让它重新登录，不会删掉那台电脑或断开被控端。</li>
-          <li>退出登录回到 A02，服务器设置保留。注销账号放在最下方，需要邮箱验证码确认。</li>
+          <li>退出登录回到 A02，服务器设置保留。</li>
         </ol>
       </article>
 
@@ -2673,7 +2670,7 @@ sequenceDiagram
                   <div class="row"><div class="grow"><div>登录设备</div><div class="t3">3 个设备已登录</div></div><span class="chev"></span></div>
                   <div class="row"><div class="grow"><div>语言</div><div class="t3">只影响这个浏览器</div></div><span class="sel">跟随浏览器</span><i class="co">3</i></div>
                 </div>
-                <div class="hstack"><span class="btn danger">退出登录</span><span class="grow"></span><span class="link t3">注销账号</span><i class="co">4</i></div>
+                <div class="hstack"><span class="btn danger">退出登录</span></div>
               </div>
             </div>
           </div>
@@ -2682,7 +2679,6 @@ sequenceDiagram
           <li>名字显示在协助请求和连接记录里，方便对方认出你。</li>
           <li>账号只有邮箱，没有密码和二次验证；更换邮箱 → W09。</li>
           <li>跟随浏览器 / 简体中文 / English，立即生效，和 W01 是同一个设置。</li>
-          <li>注销需要邮箱验证码确认；自建服务器上由管理员处理，这里不显示。</li>
           <li class="go">更换邮箱 → W09；登录设备 → W10</li>
         </ol>
       </article>
