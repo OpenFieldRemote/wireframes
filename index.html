@@ -358,7 +358,7 @@ sequenceDiagram
         <tr><td>右键 / 滚动</td><td>原生</td><td>双指轻点 = 右键；按住再拖动 = 拖拽；双指上下滑 = 滚动</td><td>原生</td></tr>
         <tr><td>缩放画面</td><td>触控板双指捏合，或 ⌘+ / ⌘−，⌘0 还原</td><td>双指捏合缩放</td><td>工具条</td></tr>
         <tr><td>快捷键</td><td>⌘ 键映射到对方的 Ctrl（Windows 被控时）</td><td>键盘上方功能键栏：Esc Tab Ctrl Alt ⌘ 方向键、组合键面板</td><td>部分组合键被浏览器占用，工具条补发</td></tr>
-        <tr><td>工具入口</td><td>顶部悬浮工具条</td><td>可拖动的悬浮球，展开半屏面板</td><td>顶部工具条</td></tr>
+        <tr><td>工具入口</td><td>画面上方固定一行工具条，全屏时悬浮</td><td>可拖动的悬浮球，展开半屏面板</td><td>顶部工具条</td></tr>
         <tr><td>结束</td><td>工具条“断开”或关闭窗口</td><td>悬浮球 → 断开，或系统返回手势两次</td><td>工具条“断开”</td></tr>
       </tbody>
     </table></div>
@@ -907,11 +907,8 @@ sequenceDiagram
       <header><span class="sid">M20</span><h4>远程桌面窗口</h4><span class="from">M16 / M17 成功后</span></header>
       <div class="stage"><div class="wf mac">
         <div class="mac-top"><span class="lights"><i></i></span><span class="mac-title">工作室 Mac mini — 开野远程</span></div>
-        <div class="mac-body"><div class="desk">
-          <div class="win" style="left:8%;top:16%;width:44%;height:56%"></div>
-          <div class="win" style="left:48%;top:30%;width:42%;height:50%"></div>
-          <div class="dock"></div>
-          <div class="card hstack" style="position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:4px 6px;gap:4px;z-index:2">
+        <div class="hstack" style="justify-content:center;padding:4px 6px;gap:4px;border-bottom:1px solid var(--wf-line)">
+            <span class="btn ghost"><span class="ic">⌂</span>主界面</span>
             <span class="btn ghost"><span class="ic">▭</span>显示器 1</span>
             <span class="btn ghost"><span class="ic">◐</span>画质</span>
             <span class="btn ghost"><span class="ic">⌨</span>键鼠</span>
@@ -920,7 +917,11 @@ sequenceDiagram
             <span class="btn ghost">⋯</span>
             <span class="badge ok">直连 · 18ms</span>
             <span class="btn danger">断开</span>
-          </div>
+        </div>
+        <div class="mac-body"><div class="desk">
+          <div class="win" style="left:8%;top:16%;width:44%;height:56%"></div>
+          <div class="win" style="left:48%;top:30%;width:42%;height:50%"></div>
+          <div class="dock"></div>
           <i class="co abs" style="top:2px;left:20%">1</i>
           <i class="co abs" style="top:2px;right:24%">2</i>
           <i class="co abs" style="top:2px;right:9%">3</i>
@@ -928,7 +929,7 @@ sequenceDiagram
         </div></div>
       </div></div>
       <ol class="notes">
-        <li>工具条悬浮在画面顶部居中，可拖到左右边缘；鼠标离开 3 秒后收成一条细线，移到顶部再出现。</li>
+        <li>窗口模式下工具条固定在画面上方单独一行，不遮挡画面。全屏时悬浮在顶部，可拖到左右边缘；鼠标离开 3 秒后收成一条细线，移到顶部再出现。<b>主界面</b> → M07，会话不中断；M07 顶部显示“返回远程桌面”。</li>
         <li>显示器 → 切换对方显示器；画质 → M21；键鼠 → M22；剪贴板 → 双向文本同步开关与“发送本机剪贴板”；文件 → M24；⋯ 里有终端 M25、全屏、截图。</li>
         <li>路径徽标：绿色“直连”、蓝灰“加密中转”；点开看详情 → M23。<b>断开</b> → M27。</li>
         <li>鼠标进入画面即控制对方；按 <span class="kbd">⌃⌥</span> 释放键鼠回到本机。关闭窗口等同断开。</li>
@@ -1163,7 +1164,7 @@ sequenceDiagram
         <div class="mac-body"><div class="desk"><div class="win" style="left:12%;top:14%;width:48%;height:60%"></div><div class="dock"></div></div></div>
       </div></div>
       <ol class="notes">
-        <li>只要有人连着就一直显示，不能在设置里关掉；可拖到屏幕边缘缩成小胶囊；Windows 显示在右下角，约 6 秒后自动缩成小胶囊，点一下展开。多个会话时写“2 人正在连接”，点开 M32。</li>
+        <li>只要有人连着就一直显示，不能在设置里关掉；可拖到屏幕边缘缩成小胶囊。Windows：同账号设备连接时不在桌面显示，改在主界面顶部显示同样内容，并发一条系统通知；他人远程协助时显示在右下角，约 6 秒后自动缩成小胶囊，点一下展开。多个会话时写“2 人正在连接”，点开 M32。</li>
         <li>菜单栏图标同时变色并显示人数 → M31。</li>
       </ol>
     </article>
