@@ -557,6 +557,7 @@ sequenceDiagram
             <div class="item"><span class="dot on"></span>MacBook Air</div>
             <div class="item"><span class="dot busy"></span>测试 Mac mini</div>
             <div class="item muted"><span class="dot"></span>家里 iMac</div>
+            <div class="item muted"><span class="dot on"></span>iPhone</div>
             <div class="item"><span class="ic">▦</span>全部设备</div>
             <div class="grp">远程协助</div>
             <div class="item"><span class="ic">⇄</span>开始协助</div>
@@ -584,7 +585,7 @@ sequenceDiagram
         </div></div>
       </div></div>
       <ol class="notes">
-        <li>侧栏按在线在前排序；绿点在线、黄点正在被别人控制、灰点离线。本机不出现在列表里。</li>
+        <li>侧栏按在线在前排序；绿点在线、黄点正在被别人控制、灰点离线。登录同一账号的手机和平板排在电脑后面，只显示状态，不能点开。本机固定在侧栏底部，不重复列出。</li>
         <li><b>进入桌面</b>：发起控制连接 → M16。双击侧栏设备名效果相同。</li>
         <li>文件传输 → M24（不传画面）；观看模式 → M26；终端 → M25；更多 → M09。</li>
         <li>有人正在控制本机时出现黄色徽标，点开活动中心 M32；铃铛是通知，头像弹层 M34。</li>
@@ -667,7 +668,7 @@ sequenceDiagram
         <div class="mac-body"><div class="split">
           <div class="side"><div class="grp">我的设备</div><div class="item"><span class="dot on"></span>工作室 Mac mini</div><div class="item on"><span class="ic">▦</span>全部设备</div></div>
           <div class="main">
-            <div class="toolbar"><div class="input grow"><span>⌕</span>搜索名称、设备码、备注</div><i class="co">1</i><div class="seg"><span class="on">全部 4</span><span>在线 3</span><span>离线 1</span></div></div>
+            <div class="toolbar"><div class="input grow"><span>⌕</span>搜索名称、设备码、备注</div><i class="co">1</i><div class="seg"><span class="on">全部 6</span><span>在线 4</span><span>离线 2</span></div></div>
             <div class="stack pad">
               <div class="hstack wrapx"><span class="chip on">全部分组</span><span class="chip">工作室</span><span class="chip">家里</span><span class="chip">＋ 新分组</span><i class="co">2</i></div>
               <div class="grid4">
@@ -675,6 +676,11 @@ sequenceDiagram
                 <div class="card stack gap-s pad"><div class="img" style="height:60px"></div><div class="hstack"><span class="dot on"></span><b>MacBook Air</b></div><span class="t3">家里</span></div>
                 <div class="card stack gap-s pad"><div class="img" style="height:60px"></div><div class="hstack"><span class="dot busy"></span><b>测试 Mac mini</b></div><span class="t3">正在被控</span></div>
                 <div class="card stack gap-s pad" style="opacity:.55"><div class="img" style="height:60px"></div><div class="hstack"><span class="dot"></span><b>家里 iMac</b></div><span class="t3">2 小时前</span></div>
+              </div>
+              <div class="hstack"><span class="sec" style="padding:0">手机和平板</span><i class="co">4</i></div>
+              <div class="grid4">
+                <div class="card stack gap-s pad"><div class="hstack"><span class="dot on"></span><b>iPhone</b></div><span class="t3">iOS</span></div>
+                <div class="card stack gap-s pad" style="opacity:.55"><div class="hstack"><span class="dot"></span><b>Pixel 9</b></div><span class="t3">2 天前</span></div>
               </div>
               <div class="hstack"><i class="co">3</i><span class="t3">卡片单击选中，双击进入桌面，右键弹出 M09 同款菜单</span></div>
             </div>
@@ -685,6 +691,7 @@ sequenceDiagram
         <li>输入即过滤；⌘F 聚焦搜索。</li>
         <li>分组 chip 筛选；拖动卡片到 chip 上即移入分组。</li>
         <li>网格与列表视图可切换（工具栏右侧，省略）。</li>
+        <li>登录同一账号的手机和平板也列出来。它们只能控制电脑，不能被控制，所以没有连接操作。退出登录后从列表消失。</li>
       </ol>
     </article>
 
@@ -1670,6 +1677,9 @@ sequenceDiagram
               <div class="card hstack" style="padding:6px"><div class="img" style="width:64px;height:40px">在线</div><div class="grow"><div style="font-weight:500">MacBook Air</div><div class="t3"> macOS 14.7</div></div><span class="chev"></span></div>
               <div class="card hstack" style="padding:6px"><div class="img" style="width:64px;height:40px">在线</div><div class="grow"><div style="font-weight:500">测试 Mac mini</div><span class="badge warn">正被他人控制</span></div><span class="chev"></span><i class="co">3</i></div>
               <div class="hstack"><span class="sec" style="padding:0">离线设备 1 ›</span><i class="co">4</i></div>
+              <div class="hstack"><span class="sec" style="padding:0">手机和平板 2</span><i class="co">5</i></div>
+              <div class="card hstack" style="padding:6px"><div class="grow"><div style="font-weight:500">Pixel 9</div><div class="t3">这台手机 · 当前</div></div><span class="dot on"></span></div>
+              <div class="card hstack" style="padding:6px"><div class="grow"><div style="font-weight:500">iPad</div><div class="t3">iPadOS</div></div><span class="dot on"></span></div>
             </div>
             <div class="tabbar"><div class="tab on"><span class="ic">⌂</span>我的设备</div><div class="tab"><span class="ic">⇄</span>远程协助</div><div class="tab"><span class="ic r">林</span>我的</div></div>
           </div>
@@ -1680,6 +1690,7 @@ sequenceDiagram
           <li>点卡片去 A09 设备详情；长按弹出 收藏 / 重命名 / 进入桌面。</li>
           <li>正被别人控制的设备仍可连，连接时对方会看到多一个会话。</li>
           <li>离线设备默认折叠，避免误点。</li>
+          <li>登录同一账号的手机和平板，包括这一台。它们不能被控制，只显示名称和在线状态，点了不打开。</li>
         </ol>
       </article>
 
