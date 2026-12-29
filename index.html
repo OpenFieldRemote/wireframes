@@ -578,7 +578,7 @@ sequenceDiagram
               <div class="list">
                 <div class="row"><div class="grow"><div>系统</div></div><span class="muted">macOS 15.2 · 2 块显示器</span></div>
                 <div class="row"><div class="grow"><div>上次连接</div></div><span class="muted">今天 10:42 · 直连 · 1 小时 5 分</span></div>
-                <div class="row"><div class="grow"><div>本机给它的权限</div></div><span class="muted">同账号 · 首次需要对方确认</span></div>
+                <div class="row"><div class="grow"><div>本机给它的权限</div></div><span class="muted">同账号 · 可直接连接</span></div>
               </div>
             </div>
           </div>
@@ -1149,7 +1149,7 @@ sequenceDiagram
       <ol class="notes">
         <li>浮在所有窗口和全屏应用之上，带提示音；同账号连接显示“同账号 · 林小舟的 MacBook Air”。</li>
         <li>只能取消勾选来缩小权限，不能多给；全部取消则只剩观看。</li>
-        <li>同账号的新设备第一次连接时弹出，写明“这台设备第一次连接这台 Mac。不是你自己的设备，请点拒绝。”，这一项默认勾选；允许后加入设置 › 安全 › 已允许的设备，以后不再弹窗，可随时移除。远程协助没有这一项，每次都要确认。</li>
+        <li>在设置里打开“新设备首次连接时要我确认”后，同账号的新设备第一次连接时弹出，写明“这台设备第一次连接这台 Mac。不是你自己的设备，请点拒绝。”，这一项默认勾选；允许后加入设置 › 安全 › 已允许的设备，以后不再弹窗，可随时移除。远程协助没有这一项，每次都要确认。</li>
         <li class="go">允许 → M30 侧栏出现被控状态；拒绝 / 超时 → 对方看到 M18</li>
       </ol>
     </article>
@@ -1415,7 +1415,7 @@ sequenceDiagram
         </div>
         <div class="mac-body" style="min-height:0"><div class="list plain pad">
           <div class="row"><div class="grow"><div>允许同账号的设备连接本机</div></div><span class="tog on"></span><i class="co">1</i></div>
-          <div class="row" style="padding-left:24px"><div class="grow"><div>新设备首次连接时要我确认</div><div class="t3">允许一次后，这台设备以后不再询问</div></div><span class="tog on"></span></div>
+          <div class="row" style="padding-left:24px"><div class="grow"><div>新设备首次连接时要我确认</div><div class="t3">允许一次后，这台设备以后不再询问</div></div><span class="tog"></span></div>
           <div class="row"><div class="grow"><div>允许他人远程协助</div><div class="t3">凭设备码 + 验证码，始终需要你确认</div></div><span class="tog on"></span></div>
           <div class="row"><div class="grow"><div>最多给别人的权限</div></div><span class="sel">观看、控制、剪贴板</span><i class="co">2</i></div>
           <div class="row"><div class="grow"><div>已允许的设备</div><div class="t3">2 台</div></div><span class="btn">管理…</span></div>
@@ -1425,7 +1425,7 @@ sequenceDiagram
         </div></div>
       </div></div>
       <ol class="notes">
-        <li>同账号的新设备第一次连接默认要在本机确认；关闭“允许同账号的设备连接本机”后同账号设备在列表里显示“对方不允许连接”。</li>
+        <li>“新设备首次连接时要我确认”默认关闭，同账号设备直接连接；打开后只问打开之后登录的新设备。关闭“允许同账号的设备连接本机”后同账号设备在列表里显示“对方不允许连接”。</li>
         <li>上限对所有连接生效，比确认弹窗里能勾的更小；文件、终端、电源默认不在上限内。</li>
         <li>管理员下发了更严格的团队策略时，对应项显示锁形并注明“由管理员限制”，本机只能更严不能更松。</li>
       </ol>
