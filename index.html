@@ -290,7 +290,7 @@ pre.mermaid{background:var(--sheet);border:1px solid var(--rule);border-radius:8
       <tbody>
         <tr><td><b>我的设备</b></td><td>看自己的电脑在不在线，一键连上</td><td>左侧栏列出每台设备，右侧是设备详情</td><td>底部第一个标签，设备卡片列表</td><td>设备列表，可在浏览器里观看或唤起 App</td></tr>
         <tr><td><b>远程协助</b></td><td>帮别人，或者让别人帮我</td><td>左侧栏“远程协助”：本机设备码和临时验证码 + 输入对方的码</td><td>底部第二个标签：只输入对方的码（手机不能被控）</td><td>输入对方的码</td></tr>
-        <tr><td><b>正在被控</b></td><td>知道谁在看我的屏幕，随时停止</td><td>顶部状态条 + 菜单栏图标 + 活动中心</td><td>不适用</td><td>不适用</td></tr>
+        <tr><td><b>正在被控</b></td><td>知道谁在看我的屏幕，随时停止</td><td>主窗口侧栏卡片 + 菜单栏图标 + 整页列表</td><td>不适用</td><td>不适用</td></tr>
         <tr><td><b>连接记录</b></td><td>谁在什么时候连过</td><td>左侧栏底部</td><td>“我的”里面</td><td>账号菜单里</td></tr>
         <tr><td><b>我的 / 设置</b></td><td>账号、安全、偏好</td><td>头像弹层 + 设置窗口（⌘,）</td><td>底部第三个标签</td><td>右上角头像</td></tr>
         <tr><td><b>服务器管理</b></td><td>部署者管理成员、设备、网络</td><td>不放在 App 里，跳转浏览器</td><td>不放在 App 里</td><td>管理后台 /admin（仅 owner/admin 可见）</td></tr>
@@ -335,7 +335,7 @@ sequenceDiagram
   H->>H: 弹窗确认：允许本次 / 拒绝（30 秒不点按拒绝处理）
   H-->>C: 允许后建立端到端加密连接
   Note over H,C: 直连失败时自动走服务器加密中转，服务器看不到画面
-  H->>H: 屏幕顶部常驻“正在被协助”条，可随时断开
+  H->>H: 主窗口显示“正在被协助”，可随时断开
   C->>C: 会话结束，验证码自动刷新，旧码作废
     </pre>
   </div>
@@ -343,7 +343,7 @@ sequenceDiagram
   <div class="sub" id="flow-host">
     <h3>流程 3 · 被控端始终能收权</h3>
     <div class="cols">
-      <div class="box"><h4>谁在连我</h4><ul><li>菜单栏图标变色并显示人数</li><li>屏幕顶部状态条：协助者名字、时长、权限</li><li>主窗口顶部横幅可展开活动中心</li></ul></div>
+      <div class="box"><h4>谁在连我</h4><ul><li>菜单栏图标变色并显示人数</li><li>主窗口侧栏顶部的蓝色卡片：谁在连接、连接时长</li><li>点卡片展开整页，逐台断开或全部断开</li><li>隐私屏：自己远程使用时用屏保盖住这台电脑的显示器</li></ul></div>
       <div class="box"><h4>降级或停止</h4><ul><li>逐个会话：改成仅观看 / 断开</li><li>全部断开：一个按钮，立即生效</li><li>紧急快捷键：默认 <span class="mono">⌃⌥⌘ .</span></li></ul></div>
       <div class="box"><h4>停止后</h4><ul><li>本次授权作废，对方不能用旧会话重连</li><li>临时验证码立即刷新</li><li>连接记录里留下一条“被你断开”</li></ul></div>
     </div>
@@ -369,7 +369,7 @@ sequenceDiagram
     <div class="cols">
       <div class="box"><h4>核心做法</h4><ul><li>首屏就是设备：在线状态、缩略图、“进入桌面”大按钮</li><li>设备详情下面一排快捷工具：文件传输、观看模式、终端、更多</li><li>远程协助只需设备码 + 验证码，结束后验证码刷新</li><li>设置三组：常规 / 安全 / 快捷键；画质、帧率等放进会话中</li><li>手机端三个底部标签：我的设备 / 远程协助 / 我的</li></ul></div>
       <div class="box"><h4>开野远程不做的</h4><ul><li>手机号登录、短信验证、微信登录</li><li>密码和二次验证（统一用邮箱验证码登录）</li><li>会员、卡券、充值、消费记录、在线客服</li><li>自动解锁（不保存对方开机密码）、麦克风</li><li>超级屏、HDR、游戏提醒等首期之外的功能</li></ul></div>
-      <div class="box"><h4>开野远程必须有的</h4><ul><li>默认官方服务 go.openfieldremote.com 开箱即用；也能填自己架设的服务器，并核对服务器指纹</li><li>连接前看到本次会给对方什么权限</li><li>会话里显示当前是直连还是加密中转</li><li>被控端的确认弹窗、活动中心和全部断开</li><li>Web 管理后台：成员、设备、会话、网络</li></ul></div>
+      <div class="box"><h4>开野远程必须有的</h4><ul><li>默认官方服务 go.openfieldremote.com 开箱即用；也能填自己架设的服务器，并核对服务器指纹</li><li>连接前看到本次会给对方什么权限</li><li>会话里显示当前是直连还是加密中转</li><li>被控端的确认弹窗、被控状态页和全部断开</li><li>Web 管理后台：成员、设备、会话、网络</li></ul></div>
     </div>
   </div>
 </section>
@@ -588,7 +588,7 @@ sequenceDiagram
         <li>侧栏按在线在前排序；绿点在线、黄点正在被别人控制、灰点离线。登录同一账号的手机和平板排在电脑后面，只显示状态，不能点开。本机固定在侧栏底部，不重复列出。</li>
         <li><b>进入桌面</b>：发起控制连接 → M16。双击侧栏设备名效果相同。</li>
         <li>文件传输 → M24（不传画面）；观看模式 → M26；终端 → M25；更多 → M09。</li>
-        <li>有人正在控制本机时出现黄色徽标，点开活动中心 M32；铃铛是通知，头像弹层 M34。</li>
+        <li>有人正在连接本机时，侧栏最上面出现蓝色状态卡片 M30；顶栏的人形图标打开被控状态和隐私屏 M32，头像弹层 M34。</li>
         <li class="go">进入桌面 → M16 连接中</li>
       </ol>
     </article>
@@ -1007,7 +1007,7 @@ sequenceDiagram
       </div></div>
       <ol class="notes">
         <li>走中转时显示“加密中转”和原因，例如“对方网络不允许直连”或“直连延迟过高，已改走中转”；直连恢复后自动切回。中转节点只转发密文。走中转时文件限速 1 MB/s、画面最高 4 Mbps。</li>
-        <li>会话指纹和对方活动中心里显示的一致，可电话核对。</li>
+        <li>会话指纹和对方被控状态页里显示的一致，可电话核对。</li>
         <li>只对本次连接生效，用于直连画面卡顿时对比。</li>
       </ol>
     </article>
@@ -1125,7 +1125,7 @@ sequenceDiagram
 <!-- ===================== F 被控端 ===================== -->
 <div class="sub" id="mac-host">
   <h3>被控端：确认、可见与收权 <span class="eyebrow">M29–M33</span></h3>
-  <div class="flow"><span class="lab">流程</span><a href="#m29">M29 请求弹窗</a><i>→</i><a href="#m30">M30 状态条</a><i>/</i><a href="#m31">M31 菜单栏</a><i>/</i><a href="#m32">M32 活动中心</a><i>→</i><a href="#m33">M33 已断开</a></div>
+  <div class="flow"><span class="lab">流程</span><a href="#m29">M29 请求弹窗</a><i>→</i><a href="#m30">M30 侧栏状态</a><i>/</i><a href="#m31">M31 菜单栏</a><i>/</i><a href="#m32">M32 被控状态整页</a><i>/</i><a href="#m44">M44 隐私屏</a><i>→</i><a href="#m33">M33 已断开</a></div>
   <div class="screens">
 
     <article class="screen half" id="m29">
@@ -1150,22 +1150,29 @@ sequenceDiagram
         <li>浮在所有窗口和全屏应用之上，带提示音；同账号连接显示“同账号 · 林小舟的 MacBook Air”。</li>
         <li>只能取消勾选来缩小权限，不能多给；全部取消则只剩观看。</li>
         <li>默认不勾；勾选后加入设置 › 安全 › 可信设备，可随时移除。</li>
-        <li class="go">允许 → M30 状态条出现；拒绝 / 超时 → 对方看到 M18</li>
+        <li class="go">允许 → M30 侧栏出现被控状态；拒绝 / 超时 → 对方看到 M18</li>
       </ol>
     </article>
 
     <article class="screen wide" id="m30">
-      <header><span class="sid">M30</span><h4>屏幕顶部被控状态条</h4><span class="from">会话进行中（本机被控）</span></header>
+      <header><span class="sid">M30</span><h4>侧栏里的被控状态</h4><span class="from">会话进行中（本机被控）</span></header>
       <div class="stage"><div class="wf mac">
-        <div class="menubar"><span>Finder</span><span>文件</span><span>编辑</span><span class="grow"></span><span class="badge warn">开 1</span><span>10:45</span></div>
-        <div class="hstack" style="justify-content:center;padding:4px;background:var(--wf-fill-2);border-bottom:1px solid var(--wf-line);gap:10px">
-          <span class="dot busy"></span><b>正在被 陈一鸣 控制</b><span class="mono">03:12</span><span class="chip">控制 · 剪贴板</span><span class="btn" style="height:20px">改为仅观看</span><span class="btn danger" style="height:20px">断开</span><i class="co">1</i>
-        </div>
-        <div class="mac-body"><div class="desk"><div class="win" style="left:12%;top:14%;width:48%;height:60%"></div><div class="dock"></div></div></div>
+        <div class="mac-top"><span class="lights"><i></i></span><span class="mac-title">开野远程</span></div>
+        <div class="mac-body"><div style="display:flex;min-height:230px">
+          <div class="stack gap-s" style="width:210px;padding:10px;border-right:1px solid var(--wf-line)">
+            <div class="stack gap-s" style="background:#2563eb;color:#fff;border-radius:8px;padding:10px">
+              <div class="hstack"><b class="mono grow">03:12</b><span>⤢</span><i class="co">1</i></div>
+              <div>正在被 我的手机 控制</div>
+            </div>
+            <div class="t3">我的设备</div><div>工作室 Mac mini</div><div>MacBook Air</div><div>全部设备</div>
+          </div>
+          <div class="pad muted grow">（主窗口原内容不变）</div>
+        </div></div>
       </div></div>
       <ol class="notes">
-        <li>只要有人连着就一直显示，不能在设置里关掉；可拖到屏幕边缘缩成小胶囊。Windows：同账号设备连接时不在桌面显示，改在主界面顶部显示同样内容，并发一条系统通知；他人远程协助时显示在右下角，约 6 秒后自动缩成小胶囊，点一下展开。多个会话时写“2 人正在连接”，点开 M32。</li>
-        <li>菜单栏图标同时变色并显示人数 → M31。</li>
+        <li>有人连着就一直显示在侧栏最上面，写连接时长和是谁；多台时写“2 台设备正在连接本机”。点一下展开成 M32 整页。桌面上不再放状态条或胶囊。</li>
+        <li>菜单栏（托盘）图标同时显示人数 → M31。</li>
+        <li>账号外的人连上时，主窗口自动到最前面并打开 M32，但不抢键盘焦点。</li>
       </ol>
     </article>
 
@@ -1193,24 +1200,47 @@ sequenceDiagram
     </article>
 
     <article class="screen wide" id="m32">
-      <header><span class="sid">M32</span><h4>活动中心</h4><span class="from">M07 工具栏“被控”徽标 / M30</span></header>
+      <header><span class="sid">M32</span><h4>被控状态整页</h4><span class="from">M30 卡片 / 顶栏人形图标 / M31</span></header>
       <div class="stage"><div class="wf mac">
         <div class="mac-top"><span class="lights"><i></i></span><span class="mac-title">开野远程</span></div>
-        <div class="mac-body">
-          <div class="stack pad" style="background:var(--wf-fill);border-bottom:1px solid var(--wf-line)">
-            <div class="hstack"><span class="dot busy"></span><b class="grow">2 人正在连接这台 Mac</b><span class="btn danger solid">全部断开</span><i class="co">1</i></div>
-            <div class="list">
-              <div class="row"><span class="av">陈</span><div class="grow"><div>陈一鸣 · chen@example.org</div><div class="t3">远程协助 · 陈一鸣的 MacBook · 加密中转 · 03:12 · 指纹 52A1·0F9C</div></div><span class="chip">控制</span><span class="chip">剪贴板</span><span class="btn">改为仅观看</span><span class="btn danger">断开</span><i class="co">2</i></div>
-              <div class="row"><span class="av">林</span><div class="grow"><div>林小舟（同账号）</div><div class="t3">MacBook Air · 直连 · 文件传输 · 00:41</div></div><span class="chip">文件</span><span class="btn danger">断开</span></div>
-            </div>
+        <div class="mac-body"><div class="stack pad">
+          <div class="stack gap-s" style="background:#2563eb;color:#fff;border-radius:10px;padding:16px">
+            <div class="hstack"><b class="grow">2 台设备正在连接本机</b><span>⤡</span><i class="co">1</i></div>
+            <div class="mono">03:12</div>
+            <div class="hstack"><span class="btn danger solid">全部断开</span><span class="mono">⌃⌥⌘.</span><i class="co">2</i></div>
           </div>
-          <div class="pad muted">（下方为主窗口原内容）</div>
+          <div class="list">
+            <div class="row"><span class="ic lg">◐</span><div class="grow"><div>隐私屏</div><div class="t3">用屏保挡住这台电脑的显示器，旁边的人看不到你在做什么。远程画面不受影响。</div></div><span class="btn">预览</span><span class="btn pri">立即打开</span><i class="co">3</i></div>
+            <div class="row"><div class="grow"><div>我的设备连接时自动打开隐私屏</div></div><span class="tog"></span></div>
+          </div>
+          <div class="list">
+            <div class="row"><span class="av">我</span><div class="grow"><div>我的手机</div><div class="t3">同账号 · 直连 · 00:41 · 控制、剪贴板</div></div><span class="btn">改为仅观看</span><span class="btn danger">断开</span><i class="co">4</i></div>
+            <div class="row"><span class="av">陈</span><div class="grow"><div>陈一鸣</div><div class="t3">远程协助 · 加密中转 · 03:12 · 指纹 52A1·0F9C</div></div><span class="btn">改为仅观看</span><span class="btn danger">断开</span></div>
+          </div>
+          <div class="t3">查看连接记录</div>
+        </div></div>
+      </div></div>
+      <ol class="notes">
+        <li>占满主窗口。右上角收起，回到原来的页面。没有人连接时显示“当前无人连接”，仍可设置和预览隐私屏。</li>
+        <li>全部断开：立即停止画面和输入，再关闭连接；本次授权全部作废，验证码刷新。</li>
+        <li>只有自己的设备连接时才能打开；他人远程协助时不能用，对方连上会立即关闭 → M44。</li>
+        <li>逐个会话降级或断开；降级不需要对方同意，对方工具条立即变成观看模式。</li>
+        <li class="go">断开后 → M33；立即打开 → M44</li>
+      </ol>
+    </article>
+
+    <article class="screen wide" id="m44">
+      <header><span class="sid">M44</span><h4>隐私屏</h4><span class="from">M32 / M40 自动打开</span></header>
+      <div class="stage"><div class="wf mac">
+        <div class="stack center" style="background:linear-gradient(#16244a,#4a4a78 55%,#1b3440);color:#fff;min-height:300px;padding:34px;justify-content:space-between;align-items:center">
+          <div class="stack center gap-s" style="align-items:center"><div style="font-size:46px;font-weight:200">10:45</div><div>这台电脑正在使用中，请勿操作</div><i class="co">1</i></div>
+          <div class="hstack" style="background:rgba(0,0,0,.6);border-radius:10px;padding:12px;gap:14px"><div><b>主人正在远程使用这台电脑</b><div style="opacity:.75">断开后会锁定屏幕，需要密码才能继续使用。</div></div><span class="btn danger solid">断开并锁屏</span><i class="co">2</i></div>
         </div>
       </div></div>
       <ol class="notes">
-        <li>全部断开：立即停止画面和输入，再关闭连接；本次授权全部作废，验证码刷新。</li>
-        <li>逐个会话降级或断开；降级不需要对方同意，对方工具条立即变成观看模式。</li>
-        <li class="go">断开后 → M33</li>
+        <li>盖住被控电脑的每一块显示器：四张风景图轮流显示，缓慢移动并淡入淡出。远程画面里看不到它，远程点击也不受影响。</li>
+        <li>平时不显示，本机有人点击时出现约 12 秒。断开时先锁屏，再露出桌面。紧急断开快捷键效果相同。</li>
+        <li>设备断开后保留 20 秒，重新连上就继续；预览时点一下就关闭。</li>
       </ol>
     </article>
 
@@ -1224,7 +1254,7 @@ sequenceDiagram
         </div>
       </div></div>
       <ol class="notes">
-        <li>状态条和菜单栏徽标消失；点“查看连接记录”打开 M37，筛选为“别人连我”。</li>
+        <li>侧栏卡片和菜单栏人数消失；点“查看连接记录”打开 M37，筛选为“别人连我”。</li>
       </ol>
     </article>
   </div>
@@ -1391,7 +1421,7 @@ sequenceDiagram
           <div class="row"><div class="grow"><div>可信设备</div><div class="t3">2 台 · 免确认</div></div><span class="btn">管理…</span></div>
           <div class="row"><div class="grow"><div>单次连接最长</div></div><span class="sel">8 小时</span></div>
           <div class="row"><div class="grow"><div>被控结束后锁屏</div></div><span class="tog"></span></div>
-          <div class="row"><div class="grow"><div>被控状态条</div><div class="t3">有人连接时始终显示，不能关闭</div></div><span class="badge">始终显示</span><i class="co">3</i></div>
+          <div class="row"><div class="grow"><div>我的设备连接时自动打开隐私屏</div></div><span class="btn">预览</span><span class="tog"></span><i class="co">3</i></div>
         </div></div>
       </div></div>
       <ol class="notes">
