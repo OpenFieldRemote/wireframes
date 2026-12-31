@@ -2893,7 +2893,7 @@ sequenceDiagram
                   <div class="card pad stack gap-s"><span class="t3">在线设备</span><span class="big">4<span class="t3"> / 5</span></span></div>
                   <div class="card pad stack gap-s"><span class="t3">活动会话</span><span class="big">1</span></div>
                   <div class="card pad stack gap-s"><span class="t3">今日连接</span><span class="big">7</span></div>
-                  <div class="card pad stack gap-s"><span class="t3">直连比例</span><span class="big">71%</span><i class="co">2</i></div>
+                  <div class="card pad stack gap-s"><span class="t3">直连成功率</span><span class="big">71%</span><i class="co">2</i></div>
                 </div>
                 <div class="grid2">
                   <div class="card pad stack"><div class="hstack"><b class="grow">中转带宽 · 24 小时</b><span class="t3 mono">峰值 6.2 Mbps</span></div><div class="spark"></div><div class="t3">上限 50 Mbps</div></div>
@@ -2906,7 +2906,7 @@ sequenceDiagram
         </div></div>
         <ol class="notes">
           <li>后台每页右上角都能切换语言：跟随浏览器 / 简体中文 / English，只影响当前浏览器。</li>
-          <li>直连比例偏低时，优先检查 STUN 端口，比扩大中转带宽更有效。</li>
+          <li>直连成功率偏低时，优先检查 STUN 端口，比扩大中转带宽更有效。</li>
           <li>需要处理的事项按严重程度排序，每项直接链接到对应页面。</li>
           <li class="go">左侧栏是后台的全部入口；“返回用户端”回到 W03</li>
         </ol>
@@ -3133,6 +3133,8 @@ sequenceDiagram
                   <div class="list">
                     <div class="row"><span class="grow">STUN 地址</span><span class="mono">remote.example.org:3478</span></div>
                     <div class="row"><span class="grow">近 7 天直连成功率</span><b>71%</b></div>
+                    <div class="row"><span class="grow">近 7 天直连时长占比</span><b>64%</b></div>
+                    <div class="row"><span class="grow">改走中转：没有打通</span><span class="muted">12 次</span></div>
                     <div class="row"><span class="dot bad"></span><span class="grow">外网 UDP 3478 不可达</span><span class="btn">↻ 再测</span></div>
                   </div><i class="co">1</i>
                 </div>
